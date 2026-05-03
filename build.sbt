@@ -8,6 +8,7 @@ libraryDependencies ++= Seq(
   "org.scalatest" %% "scalatest-funspec" % "3.2.18" % "test",
   "org.scala-lang.modules" %% "scala-parser-combinators" % "2.0.0",
   "com.lihaoyi" %% "fastparse" % "3.0.2",
+  "com.lihaoyi" %% "upickle" % "3.1.3",
   "com.github.scopt" %% "scopt" % "4.0.1",
   "com.outr" %% "scribe" % "3.5.5",
   "com.lihaoyi" %% "sourcecode" % "0.2.7"

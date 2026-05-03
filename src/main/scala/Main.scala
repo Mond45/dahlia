@@ -89,6 +89,21 @@ object Main:
       .action((f, c) => c.copy(parentMapPath = Some(f)))
       .text("File to write parent line mapping JSON to. The map indicates which while/for/if blocks a statement may be nested in.")
 
+    opt[String]("dump-ast-parsed")
+      .valueName("<jsonFile>")
+      .action((f, c) => c.copy(dumpAstParsedPath = Some(f)))
+      .text("Dump the AST as JSON immediately after parsing.")
+
+    opt[String]("dump-ast-typed")
+      .valueName("<jsonFile>")
+      .action((f, c) => c.copy(dumpAstTypedPath = Some(f)))
+      .text("Dump the AST as JSON after type checking.")
+
+    opt[String]("dump-ast-lowered")
+      .valueName("<jsonFile>")
+      .action((f, c) => c.copy(dumpAstLoweredPath = Some(f)))
+      .text("Dump the AST as JSON after lowering passes.")
+
     opt[String]("memory-interface")
       .validate(b =>
         if memoryInterfaces.contains(b) then success

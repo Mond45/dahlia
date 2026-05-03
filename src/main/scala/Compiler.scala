@@ -106,6 +106,11 @@ object Compiler:
     writer.close()
   }
 
+  def writeAstDump(prog: Prog, pathString: String): Unit =
+    val writer = PrintWriter(File(pathString))
+    writer.write(AstDump.dump(prog))
+    writer.close()
+
   def showDebug(ast: Prog, pass: String, c: Config): Unit =
     if c.passDebug then
       val top = ("=" * 15) + pass + ("=" * 15)
@@ -120,6 +125,8 @@ object Compiler:
 
   def checkStringWithError(prog: String, c: Config = emptyConf) =
     val preAst = Parser(prog).parse()
+
+    c.dumpAstParsedPath.foreach(writeAstDump(preAst, _))
 
     c.parentMapPath match {
       case Some(pathString) => {
@@ -162,6 +169,7 @@ object Compiler:
     typechecker.CapabilityChecker.check(ast);
     showDebug(ast, "Capability Checking", c)
     typechecker.AffineChecker.check(ast); // Doesn't modify the AST
+    c.dumpAstTypedPath.foreach(writeAstDump(ast, _))
     ast
 
   def codegen(ast: Prog, c: Config = emptyConf) =
@@ -179,6 +187,7 @@ object Compiler:
         newAst
       }
     })
+    c.dumpAstLoweredPath.foreach(writeAstDump(transformedAst, _))
     toBackend(c.backend).emit(transformedAst, c)
 
   // Outputs red text to the console

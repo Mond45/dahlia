@@ -44,5 +44,8 @@ object Configuration:
                      enableLowering: Boolean = false, // Enable lowering passes
                      memoryInterface: MemoryInterface = Axi, // The memory interface to use for vivado
                      parentMapPath: Option[String] = None, // Path to write path descriptor mapping to
+                     dumpAstParsedPath: Option[String] = None, // Dump AST as JSON after parsing
+                     dumpAstTypedPath: Option[String] = None, // Dump AST as JSON after type checking
+                     dumpAstLoweredPath: Option[String] = None, // Dump AST as JSON after lowering passes
   )
 
